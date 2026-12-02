@@ -80,8 +80,11 @@ function pmtilesStyle() {   // Protomaps basemap layers: land, water, roads, bui
       { id: "bg", type: "background", paint: { "background-color": "#e9eef2" } },
       { id: "earth", type: "fill", source: src, "source-layer": "earth", paint: { "fill-color": "#f2efe9" } },
       { id: "landuse", type: "fill", source: src, "source-layer": "landuse", paint: { "fill-color": "#d9e6cf" } },
-      { id: "water", type: "fill", source: src, "source-layer": "water", paint: { "fill-color": "#a9cce3" } },
-      { id: "roads", type: "line", source: src, "source-layer": "roads", paint: { "line-color": "#ffffff", "line-width": 1.2 } },
+      { id: "water", type: "fill", source: src, "source-layer": "water",
+        filter: ["==", ["geometry-type"], "Polygon"], paint: { "fill-color": "#a9cce3" } },
+      { id: "waterways", type: "line", source: src, "source-layer": "water",
+        filter: ["==", ["geometry-type"], "LineString"], paint: { "line-color": "#a9cce3", "line-width": 1 } },
+      { id: "roads", type: "line", source: src, "source-layer": "roads", paint: { "line-color": "#c9c3b8", "line-width": 1.2 } },
       { id: "buildings", type: "fill", source: src, "source-layer": "buildings", paint: { "fill-color": "#d8d2c8" } },
     ],
   };
@@ -97,7 +100,9 @@ async function hasBasemap() {
 
 async function makeMap(container) {
   const style = (await hasBasemap()) ? pmtilesStyle() : plainStyle();
-  return new maplibregl.Map({ container, style, center: [-97.5, 35.5], zoom: 9, attributionControl: false });
+  const attributionControl = basemapOk
+    ? { compact: true, customAttribution: "© OpenStreetMap contributors, Protomaps" } : false;
+  return new maplibregl.Map({ container, style, center: [-97.5, 35.5], zoom: 9, attributionControl });
 }
 
 async function createMap() {
