@@ -450,9 +450,9 @@ function updateDemoPin() {
     return;
   }
   if (!demoPin) {
-    const node = el("div", { class: "demo-pin", title: "Tested demo start point" }, el("span", { textContent: "Click here" }));
+    const node = el("div", { class: "demo-pin", title: "Tested demo start point" });
     node.addEventListener("click", (e) => { e.stopPropagation(); onRouteClick({ lng: ll[0], lat: ll[1] }); });
-    demoPin = new maplibregl.Marker({ element: node, anchor: "bottom", offset: [0, 10] }).setLngLat(ll).addTo(map);
+    demoPin = new maplibregl.Marker({ element: node }).setLngLat(ll).addTo(map);
   }
 }
 

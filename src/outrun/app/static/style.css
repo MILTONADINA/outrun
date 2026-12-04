@@ -61,8 +61,5 @@ label.inline { display: inline-block; margin: 0; }
 /* Place names and the Safe route demo start pin (HTML markers, no map fonts needed). */
 .place-label { pointer-events: none; font-size: 12px; font-weight: 600; color: #34404c; white-space: nowrap;
   text-shadow: 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff; }
-.demo-pin { display: flex; flex-direction: column; align-items: center; cursor: pointer; }
-.demo-pin span { background: #e8590c; color: #fff; font-weight: 700; font-size: 13px; padding: 4px 10px;
-  border-radius: 12px; box-shadow: 0 1px 4px #0006; white-space: nowrap; }
-.demo-pin::after { content: ""; width: 14px; height: 14px; margin-top: 4px; border-radius: 50%; background: #e8590c;
-  border: 3px solid #fff; box-shadow: 0 0 0 2px #e8590c; }
+.demo-pin { width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+.demo-pin::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #e8590c; border: 1.5px solid #fff; }
