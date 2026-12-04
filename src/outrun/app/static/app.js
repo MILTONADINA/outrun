@@ -214,6 +214,7 @@ function selectTab(tab) {
   if (tab === "shelters") loadShelters();
   if (tab === "evac") loadEvac();
   if (tab === "results") loadResults();
+  updateDemoPin();
 }
 
 // ---------------------------------------------------------------- 5a. scenario card + forecast overlay + swipe
@@ -421,6 +422,37 @@ function onRouteClick(lngLat) {
     state.dest = point;
     pointsFromState();
     requestRoute();
+  }
+  updateDemoPin();
+}
+
+// ---------------------------------------------------------------- 5b'. place names and the demo start pin
+// HTML markers need no map fonts, so they work offline. Place labels let clicks pass through to the map.
+const PLACES = [
+  ["Downtown OKC", [-97.516, 35.468]], ["Edmond", [-97.478, 35.653]], ["Norman", [-97.439, 35.222]],
+  ["Moore", [-97.487, 35.339]], ["Yukon", [-97.762, 35.507]], ["Mustang", [-97.724, 35.384]],
+  ["Lake Hefner", [-97.59, 35.57]], ["Lake Overholser", [-97.665, 35.49]],
+];
+// Tested start point per scenario for the Safe route demo (NOTES.md, 2026-12-04).
+const DEMO_START = { "elreno-2019": [-97.80, 35.55] };
+let demoPin = null;
+
+function addPlaceLabels() {
+  for (const [name, ll] of PLACES) {
+    new maplibregl.Marker({ element: el("div", { class: "place-label", textContent: name }) }).setLngLat(ll).addTo(map);
+  }
+}
+
+function updateDemoPin() {
+  const ll = state.scenario && DEMO_START[state.scenario.id];
+  if (!ll || state.tab !== "route" || state.origin) {
+    if (demoPin) { demoPin.remove(); demoPin = null; }
+    return;
+  }
+  if (!demoPin) {
+    const node = el("div", { class: "demo-pin", title: "Tested demo start point" }, el("span", { textContent: "Click here" }));
+    node.addEventListener("click", (e) => { e.stopPropagation(); onRouteClick({ lng: ll[0], lat: ll[1] }); });
+    demoPin = new maplibregl.Marker({ element: node, anchor: "bottom", offset: [0, 10] }).setLngLat(ll).addTo(map);
   }
 }
 
@@ -742,6 +774,7 @@ async function start() {
   map.on("error", (e) => console.warn("map:", e.error && e.error.message));
   await new Promise((resolve) => map.on("load", resolve));
   addLayers();
+  addPlaceLabels();
   wireEvents();
   try {
     state.scenarios = await getJSON(api.scenarios());
