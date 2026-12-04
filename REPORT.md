@@ -1,5 +1,7 @@
 # Outrun: Report
 
+GitHub repository: <https://github.com/MILTONADINA/outrun>
+
 CMSC-5713 final project. Every number below comes from `reports/metrics.md` and `reports/metrics/*.json`, the single
 one-shot held-out evaluation (T24, git sha `72d9715-dirty`). Model selection and calibration used validation data only.
 Intervals are 95% bootstrap CIs.
